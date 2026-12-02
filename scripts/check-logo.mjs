@@ -35,6 +35,14 @@ const TABLE = {
   },
 };
 const LINE = '#4dd97a';
+// The app's dark-theme logo colours (constants/colors.ts DARK ink and sub): every logo here sits on a
+// dark background (#070706: the headers, navs, footers, the phone mock and company's mark tile).
+const WORD_FILL = '#f0ece2';
+const TAG_FILL = '#a39c92';
+// How many logos the site carries: a page that loses its logo (or gains a copy nobody checked) fails.
+// Today: company 1, delete 1, index 3 (nav, phone mock, footer), pilot 1, pilot-kit 1, privacy 1,
+// security 1, support 1, terms 1, venues 2 (nav, footer), work 2 (nav, footer).
+const EXPECTED_BLOCKS = 15;
 const STOPS = [['0%', '#6ee89c'], ['50%', '#3dba5e'], ['100%', '#2a8a44']];
 
 /** The same math as speedLines() in PickupLogoMark.tsx. */
@@ -80,7 +88,8 @@ function checkBlock(svg) {
   // The words are the app's outlines, byte for byte: no live text, nothing painted over the word.
   if (paths.length > 1 && paths[1].d !== PATHS[size].tag) errs.push('the second <path> isn\'t the app\'s "CALL GAME." outline');
   if (paths.length > 2) errs.push(`${paths.length} paths, want the word and at most the tagline`);
-  for (const p of paths) if (!/^#[0-9a-f]{6}$/i.test(p.fill || '')) errs.push(`a word path's fill is "${p.fill}"`);
+  same('word fill', paths[0].fill, WORD_FILL);
+  if (paths.length > 1) same('tagline fill', paths[1].fill, TAG_FILL);
   if (all(svg, 'text').length) errs.push('live <text> in the logo: use the outlines');
   if (all(svg, 'rect').length) errs.push('a <rect> in the logo: nothing is painted over the outlines');
 
@@ -120,8 +129,12 @@ for (const file of readdirSync(PUBLIC).filter((f) => f.endsWith('.html')).sort()
     if (errs.length) { bad++; console.error(`✗ public/${file}:${line}\n    ${errs.join('\n    ')}`); }
   }
 }
+if (blocks !== EXPECTED_BLOCKS) {
+  bad++;
+  console.error(`✗ found ${blocks} logo blocks, want ${EXPECTED_BLOCKS}: a page lost its logo, or a new one needs adding to EXPECTED_BLOCKS (and checking).`);
+}
 if (bad) {
-  console.error(`\n${bad} of ${blocks} logo blocks differ from the app's mark (pickup-native components/PickupLogoMark.tsx WORDMARK).`);
+  console.error(`\nThe site's logos differ from the app's mark (pickup-native components/PickupLogoMark.tsx WORDMARK).`);
   process.exit(1);
 }
 console.log(`✅ Logo: all ${blocks} wordmark blocks match the app's mark.`);
