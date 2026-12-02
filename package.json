@@ -4,6 +4,7 @@
   "description": "Pickup landing page — pickupcg.com",
   "scripts": {
     "dev": "npx serve public",
-    "build": "echo 'Static site — no build needed'"
+    "check:logo": "node scripts/check-logo.mjs",
+    "build": "node scripts/check-logo.mjs && echo 'Static site — no build needed'"
   }
 }
