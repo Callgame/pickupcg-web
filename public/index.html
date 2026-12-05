@@ -588,22 +588,27 @@
     .deeplink-open:hover { background: var(--accent-hi); }
     .deeplink-store { color: var(--sub); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; display: block; }
 
-    /* ═══ STICKY MOBILE CTA ═══ */
+    /* ═══ STICKY MOBILE CTA: slides in once the hero's buttons are gone; dismissible ═══ */
     .mobile-cta { display: none; }
     @media (max-width: 600px) {
       .mobile-cta {
         display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
-        align-items: center; justify-content: space-between; gap: 12px;
-        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-        background: rgba(7,7,6,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        align-items: center; gap: 10px;
+        padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        background: rgba(7,7,6,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         border-top: 1px solid var(--line);
-        transition: transform .45s var(--ease-out);
+        transition: transform .45s var(--ease-out), visibility 0s;
       }
-      .js .mobile-cta:not(.is-visible) { transform: translateY(110%); }
-      .mobile-cta-label { font-size: 14px; font-weight: 700; color: var(--ink); }
+      /* hidden = off-screen AND out of the tab order / accessibility tree */
+      .js .mobile-cta:not(.is-visible) { transform: translateY(110%); visibility: hidden; transition: transform .45s var(--ease-out), visibility 0s .45s; }
+      .mobile-cta.is-dismissed { display: none; }
+      .mobile-cta-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mobile-cta-label span { display: block; font-size: 12px; font-weight: 500; color: var(--sub); }
-      .mobile-cta a { flex: 0 0 auto; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-      body { padding-bottom: 76px; }
+      .mobile-cta a { flex: 0 0 auto; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+      .mobile-cta-close { flex: none; width: 40px; height: 40px; margin-right: -6px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--sub); cursor: pointer; }
+      .mobile-cta-close:hover { color: var(--ink); background: rgba(240,236,226,.08); }
+      /* room at the end of the page, so the bar never sits on top of the footer */
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     }
 
     /* ═══ SCROLL REVEALS ═══ */
@@ -1171,6 +1176,7 @@
 <div class="mobile-cta" id="mobile-cta">
   <div class="mobile-cta-label">Pickup — Call Game<span id="mobile-cta-sub">Free on the App Store</span></div>
   <a href="https://apps.apple.com/app/id6769906203" id="mobile-cta-btn">Download</a>
+  <button class="mobile-cta-close" type="button" aria-label="Hide the download bar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
 </div>
 
 <script>
@@ -1490,6 +1496,15 @@ window.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('pcg-motion', p ? 'off' : 'on'); } catch (e) {}
   });
 
+  // Dismissing the sticky bar keeps it away for the rest of the visit.
+  var bar = document.getElementById('mobile-cta');
+  try { if (sessionStorage.getItem('pcg-bar') === 'hidden' && bar) bar.classList.add('is-dismissed'); } catch (e) {}
+  var close = document.querySelector('.mobile-cta-close');
+  if (close && bar) close.addEventListener('click', function () {
+    bar.classList.add('is-dismissed');
+    try { sessionStorage.setItem('pcg-bar', 'hidden'); } catch (e) {}
+  });
+
   // On Android the platform script points the App Store buttons at Google Play: give them the Play glyph too.
   var PLAY_GLYPH = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3a1 1 0 0 0-.5.9v17.6a1 1 0 0 0 .5.9l9.7-9.7L3.6 2.3Zm11.1 8.1 2.9-2.9-9.4-5.3a1 1 0 0 0-.4-.1l6.9 8.3Zm0 3.2-6.9 8.3c.14 0 .28-.03.4-.1l9.4-5.3-2.9-2.9Zm1.4-1.6 3.2-1.8a1 1 0 0 0 0-1.8l-3.2-1.8-2.1 2.7 2.1 2.7Z"/></svg>';
   document.querySelectorAll('.ico-apple').forEach(function (s) {
@@ -1508,11 +1523,19 @@ window.addEventListener('DOMContentLoaded', () => {
   if ('IntersectionObserver' in window) {
     if (hero) new IntersectionObserver(function (es) { es.forEach(function (e) { hero.classList.toggle('is-off', !e.isIntersecting); }); }).observe(hero);
 
+    // Sticky bar: only once the hero's own buttons have scrolled away, and not while the final
+    // call to action (which has the same buttons) is on screen.
     var mcta = document.getElementById('mobile-cta');
     var heroCtas = document.querySelector('.hero-ctas');
+    var finalCta = document.querySelector('.final-cta');
+    var pastHero = false, atFinal = false;
+    function syncBar() { if (mcta) mcta.classList.toggle('is-visible', pastHero && !atFinal); }
     if (mcta && heroCtas) new IntersectionObserver(function (es) {
-      es.forEach(function (e) { mcta.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0); });
+      es.forEach(function (e) { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; }); syncBar();
     }).observe(heroCtas);
+    if (mcta && finalCta) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { atFinal = e.isIntersecting; }); syncBar();
+    }, { threshold: 0.25 }).observe(finalCta);
 
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
