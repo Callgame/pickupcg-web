@@ -358,6 +358,10 @@
       border: 1px solid var(--line); background: #0e0f0d;
       background-image: radial-gradient(rgba(240,236,226,.07) 1px, transparent 1px); background-size: 22px 22px;
     }
+    /* OpenStreetMap's light tiles, turned to night: on the tile pane only (pins, popups and attribution untouched) */
+    #pickup-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(.75) brightness(.78) contrast(1.05); }
+    .sport-marker::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0b0c0a; z-index: -1; } /* solid backing so pins read over the streets */
+    #pickup-map .leaflet-container, #pickup-map.leaflet-container { background: #121411; }
     .map-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; color: var(--sub); font-size: 14px; font-weight: 500; }
     .map-legend li { display: inline-flex; align-items: center; gap: 8px; }
     .map-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
@@ -1316,11 +1320,13 @@ async function initMap() {
     attributionControl: true,
   });
 
-  // Carto Dark Matter tiles — free, no API key required
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 19,
+  // OpenStreetMap's standard tiles: no key. CARTO's dark tiles began answering "API KEY REQUIRED" (2026-12).
+  // Tile usage policy (https://operations.osmfoundation.org/policies/tiles/): ordinary browser loading of
+  // the tiles in view only (Leaflet's default), no prefetching, attribution shown, and the map itself only
+  // loads when it scrolls near (startMap). Darkened by a CSS filter on the tile pane only, so pins keep their colours.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 18,
   }).addTo(map);
 
   function addMarker(lat, lng, sport, popupHtml) {
