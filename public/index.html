@@ -201,6 +201,20 @@
     .motion-paused .motion-toggle .i-pause { display: none; }
 
     @media (max-width: 1023px) { .eyebrow { display: none; } }
+    .hero-qr { display: none; }
+    @media (min-width: 1024px) {
+      .hero-qr {
+        display: flex; align-items: center; gap: 16px; position: absolute; z-index: 3;
+        right: var(--gutter); bottom: calc(clamp(28px, 5vh, 64px) + 58px);
+        padding: 10px 20px 10px 10px; border-radius: 18px;
+        background: rgba(7,7,6,.8); border: 1px solid var(--line-2);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      }
+      .hero-qr .qr { width: 96px; height: 96px; border-radius: 10px; flex: none; }
+      .hero-qr strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+      .hero-qr strong::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
+      .hero-qr span { display: block; margin-top: 4px; max-width: 19ch; color: var(--sub); font-size: 13px; line-height: 1.4; }
+    }
     @media (min-width: 600px) {
       .hero { --h: 100px; --sp-w: 118vw; --sp-right: 5vw; }
       .hero-ctas .btn { min-width: 0; }
@@ -228,6 +242,7 @@
       .js .eyebrow, .js .ht-sub, .js .hero-lede, .js .hero-ctas, .js .hero-facts { animation: fade-up .9s var(--ease-out) both; }
       .js .eyebrow { animation-delay: 0s; } .js .ht-sub { animation-delay: .5s; } .js .hero-lede { animation-delay: .6s; }
       .js .hero-ctas { animation-delay: .7s; } .js .hero-facts { animation-delay: .8s; }
+      .js .hero-qr { animation: fade-up .9s 1s var(--ease-out) both; }
       .hero.is-off .reel, .motion-paused .reel, .motion-paused .ticker-track { animation-play-state: paused; }
     }
     @keyframes shoot { from { translate: -75% 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
@@ -693,6 +708,13 @@
       <li>iPhone &amp; Android</li>
       <li>Location sharing is opt-in</li>
     </ul>
+  </div>
+
+  <!-- Desktop only: phone camera → /download, which sends iPhone to the App Store and Android to Google Play.
+       Static SVG (qrcode@1.5.4, error correction M, 29×29), no QR service at runtime. -->
+  <div class="hero-qr">
+    <svg class="qr" viewBox="-3 -3 35 35" width="96" height="96" role="img" aria-labelledby="qr-title" shape-rendering="crispEdges"><title id="qr-title">QR code that opens pickupcg.com/download</title><rect x="-3" y="-3" width="35" height="35" fill="#f0ece2"/><path stroke="#070706" d="M0 0.5h7m1 0h2m1 0h5m2 0h1m3 0h7M0 1.5h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h3m4 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h6m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m4 0h4m5 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 7.5h1m2 0h1M0 8.5h1m2 0h7m2 0h6m3 0h1m2 0h1m1 0h3M0 9.5h1m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m2 0h5m1 0h2m1 0h2M0 10.5h1m1 0h2m2 0h4m1 0h1m2 0h1m11 0h1M1 11.5h1m1 0h2m2 0h3m1 0h1m2 0h2m1 0h2m1 0h4m1 0h1m2 0h1M1 12.5h3m1 0h2m1 0h1m1 0h1m1 0h3m5 0h1m1 0h2m4 0h1M0 13.5h2m1 0h1m7 0h2m4 0h2m2 0h8M2 14.5h2m1 0h2m1 0h1m2 0h2m1 0h2m3 0h5m2 0h1m1 0h1M2 15.5h1m2 0h1m4 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1M3 16.5h2m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h1m1 0h1M0 17.5h1m8 0h1m8 0h3m3 0h1m1 0h2M0 18.5h4m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1M0 19.5h4m1 0h1m1 0h1m2 0h4m1 0h2m3 0h3m2 0h2M0 20.5h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h9M8 21.5h1m1 0h4m2 0h1m1 0h1m1 0h1m3 0h2M0 22.5h7m1 0h3m2 0h1m1 0h6m1 0h1m1 0h2M0 23.5h1m5 0h1m1 0h1m1 0h4m2 0h2m1 0h2m3 0h1m2 0h2M0 24.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m2 0h7M0 25.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m5 0h1M0 26.5h1m1 0h3m1 0h1m2 0h2m5 0h1m3 0h2m1 0h2m1 0h3M0 27.5h1m5 0h1m2 0h3m1 0h3m2 0h1m2 0h2m1 0h3m1 0h1M0 28.5h7m1 0h1m2 0h1m5 0h2m1 0h1m1 0h4"/></svg>
+    <p><strong>Scan to get the app</strong><span>Point your phone's camera here: it opens the right store.</span></p>
   </div>
 
   <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause motion">
