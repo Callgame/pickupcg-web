@@ -565,6 +565,44 @@
     }
     @keyframes dot-in { from { transform: scale(0); } to { transform: none; } }
 
+    /* ═══ WRIST (Apple Watch, iOS 1.4.0) ═══ */
+    .wrist-grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+    @media (min-width: 960px) { .wrist-grid { grid-template-columns: 1.18fr .82fr; } .wrist-art { order: 2; } }
+    .wrist-art { position: relative; margin: 0; display: grid; place-items: center; min-height: clamp(340px, 42vw, 520px); }
+    .wrist-art::before { content: ""; position: absolute; width: min(88%, 460px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(61,186,94,.16), rgba(61,186,94,0) 68%); }
+    .watch { position: relative; width: clamp(200px, 22vw, 260px); aspect-ratio: 41 / 49; border-radius: 27% / 23%; padding: 7%; background: linear-gradient(150deg, #3a3a36, #191917 55%, #2b2b28); box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(240,236,226,.14); }
+    .watch::before, .watch::after { content: ""; position: absolute; left: 17%; right: 17%; height: 34%; background: #141412; border-radius: 14px; z-index: -1; }
+    .watch::before { bottom: 88%; } .watch::after { top: 88%; }
+    .watch-crown { position: absolute; right: -4.5%; top: 24%; width: 6%; height: 17%; border-radius: 4px; background: linear-gradient(90deg, #4a4a45, #2a2a27); }
+    .watch-btn { position: absolute; right: -2.5%; top: 50%; width: 3.5%; height: 22%; border-radius: 3px; background: #2a2a27; }
+    .watch-screen { height: 100%; border-radius: 22% / 19%; background: #000; padding: 11% 10% 9%; display: grid; grid-template-rows: auto 1fr 1fr auto; gap: 4%; color: var(--ink); overflow: hidden; }
+    .w-top { display: flex; justify-content: space-between; align-items: center; font-size: clamp(11px, 1.05vw, 13px); font-weight: 700; color: var(--sub); }
+    .w-live { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+    .w-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .w-side { display: flex; justify-content: space-between; align-items: center; border-radius: 14px; padding: 0 9%; background: #17221a; }
+    .w-side.them { background: #1c1c1a; }
+    .w-side span { font-size: clamp(12px, 1.15vw, 14px); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
+    .w-side b { font-size: clamp(38px, 4.2vw, 52px); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .w-side.us b { color: var(--accent-hi); }
+    .w-call { justify-self: center; white-space: nowrap; font-size: clamp(10px, .95vw, 12px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); border-radius: 99px; padding: 3px 10px; }
+    .w-ring { position: absolute; width: clamp(200px, 22vw, 260px); aspect-ratio: 41 / 49; border-radius: 27% / 23%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .wrist-art.is-in .w-ring { animation: wrist-tap 2.8s var(--ease-out) .6s infinite; }
+      .wrist-art.is-in .w-side.us b { animation: wrist-bump 2.8s var(--ease-out) .6s infinite; }
+    }
+    @keyframes wrist-tap { 0% { opacity: .7; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.22); } }
+    @keyframes wrist-bump { 0% { transform: scale(1.12); } 18%, 100% { transform: none; } }
+    .wrist-lead { margin-top: 22px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; max-width: 36ch; text-wrap: balance; }
+    .wrist-points { list-style: none; margin-top: 30px; display: grid; border-top: 1px solid var(--line); }
+    @media (min-width: 640px) { .wrist-points { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+    .wrist-points li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .wrist-points svg { width: 28px; height: 28px; color: var(--accent); margin-top: 2px; }
+    .wrist-points h3 { font-size: 18px; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; }
+    .wrist-points p { margin-top: 4px; color: var(--sub); font-size: 15px; line-height: 1.5; }
+    .wrist-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    @media (max-width: 599px) { .wrist-ctas .btn { flex: 1 1 100%; } }
+    .wrist-note { margin-top: 18px; color: var(--sub); font-size: 14px; max-width: 64ch; }
+
     /* ═══ PLAY WITH CONFIDENCE ═══ */
     .trust { padding: clamp(64px, 8vw, 112px) 0; border-block: 1px solid var(--line); background: var(--bg-2); }
     .trust-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(28px, 3.6vw, 44px); }
@@ -1130,6 +1168,60 @@
   </div>
 </section>
 
+<!-- ── WRIST (founder 2026-12-08: back once iOS 1.4.0 was live; App Store 1.4.0 released 2026-12-06). Every line
+     checked in pickup-native release/1.4.0: ios/ScoringView.swift (tap a side; digitalCrownRotation picks the value,
+     basketball +1/+2/+3; DoubleTapScores = handGestureShortcut(.primaryAction), watchOS 11+, scores for Us;
+     haptic(): directionUp for Us, directionDown for Them, notification at game/set/match point, success on a set
+     or the match), ios/ScoreConfigs.swift (sets: pickleball, tennis + deuce, volleyball, squash, badminton;
+     periods for the rest), GameLiveActivity.swift (supplementalActivityFamilies .small = Smart Stack),
+     WatchRootView.swift (MKMapItem directions, "Open on phone"), WATCHOS_DEPLOYMENT_TARGET 10.0. No Apple logo. ── -->
+<section class="section" id="watch" aria-labelledby="watch-title">
+  <div class="wrap wrist-grid">
+    <figure class="wrist-art" data-reveal aria-hidden="true">
+      <span class="w-ring"></span>
+      <div class="watch">
+        <span class="watch-crown"></span><span class="watch-btn"></span>
+        <div class="watch-screen">
+          <p class="w-top"><span class="w-live"><i></i>Live</span><span>Pickleball</span></p>
+          <div class="w-side us"><span>Us</span><b>10</b></div>
+          <div class="w-side them"><span>Them</span><b>8</b></div>
+          <p class="w-call">Game point</p>
+        </div>
+      </div>
+    </figure>
+    <div class="wrist-copy">
+      <p class="kicker" data-reveal>Apple Watch</p>
+      <h2 class="h2" id="watch-title" data-reveal>Keep score<br/>from your wrist.</h2>
+      <p class="wrist-lead" data-reveal>The game's live board, on your Apple Watch. Every point you add shows up for everyone in the game as it happens.</p>
+      <ul class="wrist-points">
+        <li data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M8.5 6l.8-3h5.4l.8 3M8.5 18l.8 3h5.4l.8-3"/><path d="M18 10.5h1.5v3H18"/></svg>
+          <div><h3>Tap, turn or double tap</h3><p>Tap a side to score. In basketball, turn the Digital Crown to pick 1, 2 or 3 points. Double tap scores for your side when your other hand is busy.</p></div>
+        </li>
+        <li data-reveal style="--rd:.05s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M8 8l4-4 4 4"/><path d="M5 12c-1.2 1.2-1.2 3.8 0 5M19 12c1.2 1.2 1.2 3.8 0 5"/></svg>
+          <div><h3>Feel the score</h3><p>A tap on your wrist for every point, one way for your side and another for theirs. Game point feels different, so you know without looking.</p></div>
+        </li>
+        <li data-reveal style="--rd:.1s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v16M15 4v16"/></svg>
+          <div><h3>Sets, deuce and tiebreaks</h3><p>Pickleball, tennis and volleyball count games and sets, with deuce and tiebreaks in tennis. Basketball, soccer and the rest keep halves, quarters or periods.</p></div>
+        </li>
+        <li data-reveal style="--rd:.15s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <div><h3>Your game at a glance</h3><p>The game sits in your Smart Stack while it's on. Get directions to the court from your wrist, or send the game to your phone.</p></div>
+        </li>
+      </ul>
+      <div class="wrist-ctas" data-reveal>
+        <a href="https://apps.apple.com/app/id6769906203" class="btn btn-primary">
+          <span class="ico-apple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></span>
+          Download for iPhone
+        </a>
+      </div>
+      <p class="wrist-note" data-reveal>Needs Pickup 1.4 on your iPhone and an Apple Watch with watchOS 10 or later. Double tap and the Smart Stack need watchOS 11 and a watch that supports them. The watch is optional: everything works from your phone.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ── CAMPUS (founder 2026-12-05). Every line checked in pickup-native (origin/redesign/hello, shipped in
      ota/20261205-170147): supabase/data/campuses.jsonl (3,979, IPEDS), 20261124_campus_directory.sql (shared
      system domains, hand-checked ones), 20261125_campus_core.sql (6-digit code, 10 min; domain + dates + keyed
@@ -1295,6 +1387,7 @@
       <details class="faq-item"><summary>Do I need a team or a full roster?</summary><div class="faq-answer">No. Pickup is built for open games — join solo, fill your own game one player at a time, and see the skill level before you commit.</div></details>
       <details class="faq-item"><summary>Can I play with people from my college?</summary><div class="faq-answer">Yes. Find your college in the app (nearly 4,000 US colleges are listed) and confirm with the 6-digit code we email to your school address. Hosts can post runs just for your campus or open them to everyone. There's no student directory: you meet people by playing. Pickup is 18+.</div></details>
       <details class="faq-item"><summary>Who can see where I am?</summary><div class="faq-answer">Only your general area. Pickup's location is privacy-first: other players never see exactly where you are.</div></details>
+      <details class="faq-item"><summary>Does Pickup work on Apple Watch?</summary><div class="faq-answer">Yes. With Pickup 1.4 on your iPhone, the Apple Watch app keeps score from your wrist on the same live board everyone in the game sees. Tap a side, turn the Digital Crown, or double tap. It needs watchOS 10 or later, and a watch is optional: everything works from your phone.</div></details>
       <details class="faq-item"><summary>Is there an Android version?</summary><div class="faq-answer" id="faq-android">Yes — Pickup is on Android, iPhone, and iPad. <a href="https://play.google.com/store/apps/details?id=co.callgame.pickup">Get it on Google Play</a>, or search “Pickup Call Game” on the Play Store.</div></details>
       <details class="faq-item"><summary>How do I post a game?</summary><div class="faq-answer">Tap the + button, pick your sport, set the court, time, and skill level, and post. Your game appears on the live map instantly and players can join in one tap.</div></details>
     </div>
