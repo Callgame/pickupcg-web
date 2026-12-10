@@ -49,5 +49,10 @@
       "4M69V224V5.co.callgame.pickup",
       "LRX926A4R2.co.callgame.pickup"
     ]
+  },
+  "appclips": {
+    "apps": [
+      "4M69V224V5.co.callgame.pickup.Clip"
+    ]
   }
 }
