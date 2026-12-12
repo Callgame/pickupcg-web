@@ -26,7 +26,7 @@ const PATHS = JSON.parse(readFileSync(join(HERE, 'wordmark-paths.json'), 'utf8')
 const TABLE = {
   sm: {
     viewH: 61, cx: 21.5, cy: 6.5, r: 6, rhx: 19.3, rhy: 4.3, rh: 2,
-    // 148 × viewH, or index.html's phone mock: the same mark, no tagline, in a viewBox 28/22 larger
+    // 148 × viewH, or a phone mock (index.html had one until 2026-12): the same mark, no tagline, in a viewBox 28/22 larger
     viewBoxes: ['0 0 148 61', '0 0 188.36 56'],
   },
   md: {
@@ -40,9 +40,9 @@ const LINE = '#4dd97a';
 const WORD_FILL = '#f0ece2';
 const TAG_FILL = '#a39c92';
 // How many logos the site carries: a page that loses its logo (or gains a copy nobody checked) fails.
-// Today: company 1, delete 1, index 3 (nav, phone mock, footer), pilot 1, pilot-kit 1, privacy 1,
+// Today: company 1, delete 1, index 2 (nav, footer), pilot 1, pilot-kit 1, privacy 1,
 // security 1, support 1, terms 1, venues 2 (nav, footer), work 2 (nav, footer).
-const EXPECTED_BLOCKS = 15;
+const EXPECTED_BLOCKS = 14;
 const STOPS = [['0%', '#6ee89c'], ['50%', '#3dba5e'], ['100%', '#2a8a44']];
 
 /** The same math as speedLines() in PickupLogoMark.tsx. */
