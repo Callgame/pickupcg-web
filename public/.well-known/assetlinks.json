@@ -1,21 +1,27 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "co.callgame.pickup",
       "sha256_cert_fingerprints": [
-        "E5:72:FD:45:8E:AE:04:66:3A:10:61:32:99:03:14:4A:72:E2:7A:97:4B:81:0C:47:5F:EE:1C:3C:2A:11:8A:28"
+        "E5:72:FD:45:8E:AE:04:66:3A:10:61:32:99:03:14:4A:72:E2:7A:97:4B:81:0C:47:5F:EE:1C:3C:2A:11:8A:28",
+        "66:6C:21:6E:AF:39:94:2F:0D:20:DB:BC:92:CD:8C:23:D2:DC:2E:56:CA:8F:D1:43:83:1C:1D:98:65:42:EB:34"
       ]
     }
   },
   {
-    "relation": ["delegate_permission/common.get_login_creds"],
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "co.callgame.pickup",
       "sha256_cert_fingerprints": [
-        "E5:72:FD:45:8E:AE:04:66:3A:10:61:32:99:03:14:4A:72:E2:7A:97:4B:81:0C:47:5F:EE:1C:3C:2A:11:8A:28"
+        "E5:72:FD:45:8E:AE:04:66:3A:10:61:32:99:03:14:4A:72:E2:7A:97:4B:81:0C:47:5F:EE:1C:3C:2A:11:8A:28",
+        "66:6C:21:6E:AF:39:94:2F:0D:20:DB:BC:92:CD:8C:23:D2:DC:2E:56:CA:8F:D1:43:83:1C:1D:98:65:42:EB:34"
       ]
     }
   }
